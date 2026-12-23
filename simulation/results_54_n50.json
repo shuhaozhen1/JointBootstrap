@@ -1,0 +1,63 @@
+{
+  "cells": {
+    "50_50_0.2_2000": {
+      "Separate": 0.0,
+      "Demean": 2.8,
+      "CrossLO": 4.4,
+      "Full": 33.75
+    },
+    "50_50_0.2_5000": {
+      "Separate": 0.0,
+      "Demean": 2.05,
+      "CrossLO": 5.15,
+      "Full": 59.35
+    },
+    "50_50_0.2_8000": {
+      "Separate": 0.0,
+      "Demean": 0.95,
+      "CrossLO": 4.5,
+      "Full": 75.85
+    },
+    "50_50_0.2_12000": {
+      "Separate": 0.0,
+      "Demean": 0.7,
+      "CrossLO": 4.95,
+      "Full": 90.25
+    },
+    "50_50_0.5_5000": {
+      "Separate": 0.0,
+      "Demean": 1.95,
+      "CrossLO": 5.0,
+      "Full": 40.05
+    },
+    "50_50_0.5_12000": {
+      "Separate": 0.0,
+      "Demean": 0.6,
+      "CrossLO": 4.7,
+      "Full": 66.9
+    },
+    "50_50_1.0_12000": {
+      "Separate": 0.0,
+      "Demean": 1.45,
+      "CrossLO": 5.7,
+      "Full": 47.2
+    }
+  },
+  "diagnostics": {
+    "50_50_0.2_12000": {
+      "mean_obs_lo": 0.025,
+      "mean_obs_full": 3.053,
+      "theo_mean_full": 2.869,
+      "med_q95_sep": 466.87,
+      "med_q95_dem": 2.79,
+      "med_q95_lo": 1.8,
+      "med_q95_full": 1.7
+    }
+  },
+  "meta": {
+    "REPS": 2000,
+    "B": 1000,
+    "L_t": 3,
+    "precision": "FP64"
+  }
+}

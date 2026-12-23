@@ -1,0 +1,56 @@
+{
+  "one_sample": {
+    "AR": {
+      "reps": 50,
+      "agree": 50,
+      "max_p_diff": 0.0
+    },
+    "Factor": {
+      "reps": 50,
+      "agree": 50,
+      "max_p_diff": 0.0
+    },
+    "Beta": {
+      "reps": 50,
+      "agree": 50,
+      "max_p_diff": 0.0
+    },
+    "Hetero": {
+      "reps": 50,
+      "agree": 50,
+      "max_p_diff": 0.0
+    },
+    "total": {
+      "reps": 200,
+      "agree": 200,
+      "max_p_diff": 0.0
+    }
+  },
+  "two_sample": {
+    "AR": {
+      "reps": 50,
+      "agree": 50,
+      "max_p_diff": 0.006
+    },
+    "Factor": {
+      "reps": 50,
+      "agree": 50,
+      "max_p_diff": 0.004
+    },
+    "Beta": {
+      "reps": 50,
+      "agree": 50,
+      "max_p_diff": 0.0
+    },
+    "Hetero": {
+      "reps": 50,
+      "agree": 50,
+      "max_p_diff": 0.003
+    },
+    "total": {
+      "reps": 200,
+      "agree": 200,
+      "max_p_diff": 0.006
+    }
+  }
+}
