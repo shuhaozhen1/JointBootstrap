@@ -96,16 +96,25 @@ def load_cohort():
     return X1, X0, genes, hallmarks, union_cols
 
 
-def min_deleted_unbiased_var(col, q):
-    """Exact minimum unbiased variance over all subsets of size n - q (achieved by a contiguous window)."""
+def min_max_deleted_unbiased_var(col, q):
+    """Exact minimum and maximum unbiased variance over all subsets of size n - q.
+    Minimum variance is achieved by retaining a contiguous sorted block of length m = n - q;
+    maximum variance is achieved by deleting a contiguous sorted block of length q."""
     s = np.sort(col)
-    m = len(s) - q
+    n = len(s)
+    m = n - q
     cs = np.concatenate(([0.0], np.cumsum(s)))
     cs2 = np.concatenate(([0.0], np.cumsum(s * s)))
-    sums = cs[m:] - cs[:-m]
-    sums2 = cs2[m:] - cs2[:-m]
-    sse = np.maximum(0.0, sums2 - (sums * sums) / m)
-    return float(np.min(sse) / (m - 1))
+    # Retained contiguous windows of length m (for exact minimum)
+    sums_keep = cs[m:] - cs[:-m]
+    sums2_keep = cs2[m:] - cs2[:-m]
+    sse_min = float(np.min(np.maximum(0.0, sums2_keep - (sums_keep * sums_keep) / m)))
+    # Deleted contiguous windows of length q (for exact maximum)
+    tot_sum, tot_sum2 = cs[-1], cs2[-1]
+    sums_rem = tot_sum - (cs[q:] - cs[:-q])
+    sums2_rem = tot_sum2 - (cs2[q:] - cs2[:-q])
+    sse_max = float(np.max(np.maximum(0.0, sums2_rem - (sums_rem * sums_rem) / m)))
+    return sse_min / (m - 1), sse_max / (m - 1)
 
 
 def kappa_ratios(X1, X0, cols):
@@ -142,19 +151,25 @@ def main():
     v1_full = np.var(X1[:, union_cols], axis=0, ddof=1)
     v0_full = np.var(X0[:, union_cols], axis=0, ddof=1)
     V_full = v1_full / n1 + v0_full / n2
-    print("Deletion-specific delta = V_j(I,J)/V_j - 1 across 3,977 union genes:")
+    print("Exact deletion-specific delta = V_j(I,J)/V_j - 1 across 3,977 union genes:")
     for q in range(1, 7):
-        min_delta = 0.0
-        min_gene = ""
+        min_delta, max_delta = 0.0, 0.0
+        min_gene, max_gene = "", ""
         for idx, col_idx in enumerate(union_cols):
-            v1_min = min_deleted_unbiased_var(X1[:, col_idx], q)
-            v0_min = min_deleted_unbiased_var(X0[:, col_idx], q)
+            v1_min, v1_max = min_max_deleted_unbiased_var(X1[:, col_idx], q)
+            v0_min, v0_max = min_max_deleted_unbiased_var(X0[:, col_idx], q)
             delta_min = (v1_min / n1 + v0_min / n2) / V_full[idx] - 1.0
+            delta_max = (v1_max / n1 + v0_max / n2) / V_full[idx] - 1.0
             if delta_min < min_delta:
                 min_delta = delta_min
                 min_gene = genes[col_idx]
-        upper_bound = q / (min(n1, n2) - q - 1)
-        print(f"  q={q}: min_delta={min_delta:.6f} ({min_gene}), upper_bound<={upper_bound:.6f}, max|delta|<1: {abs(min_delta) < 1.0 and upper_bound < 1.0}")
+            if delta_max > max_delta:
+                max_delta = delta_max
+                max_gene = genes[col_idx]
+        print(
+            f"  q={q}: min_delta={min_delta:.6f} ({min_gene}), max_delta={max_delta:.6f} ({max_gene}), "
+            f"max|delta|<1: {max(abs(min_delta), abs(max_delta)) < 1.0}"
+        )
 
     # 3. Empirical odd-order cancellation ratios kappa_hat_q
     pw_kappas = {1: [], 3: [], 5: []}

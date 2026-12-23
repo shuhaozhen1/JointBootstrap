@@ -37,7 +37,7 @@ import torch
 os.environ.setdefault("NVRTC_DIR", str(pathlib.Path(torch.__file__).resolve().parent / "lib"))
 import numpy as np
 from scipy.signal import lfilter
-from scipy.special import erfc
+from scipy.special import erfc, log_ndtr
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -213,7 +213,11 @@ def p_zws_two(raw_obs, d6):
             return 0.0
         scores.append(raw_obs[q - 1] / math.sqrt(v))
     sc = max(scores)
-    return 1.0 - (0.5 * erfc(-sc / math.sqrt(2.0))) ** 3
+    if sc > 8.0:
+        log_u = float(log_ndtr(-sc))
+        u = math.exp(log_u)
+        return math.exp(log_u + math.log(3.0 - 3.0 * u + u * u))
+    return -math.expm1(3.0 * float(log_ndtr(sc)))
 
 
 @torch.no_grad()

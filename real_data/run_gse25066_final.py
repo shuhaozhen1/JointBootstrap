@@ -130,7 +130,7 @@ def vstats_two_pval_gpu(x, y, rng, B=5000, alpha=0.05):
 
 
 def pjoint_alg1(z):
-    """Exact Algorithm 1 (equation (11)): marginal p-values and joint p-value over B draws."""
+    """Exact Algorithm 1 (equation (9)): marginal p-values and joint p-value over B draws."""
     B = z.shape[0] - 1
     S_obs = z[0]          # (s,)
     S_boot = z[1:]        # (B, s)

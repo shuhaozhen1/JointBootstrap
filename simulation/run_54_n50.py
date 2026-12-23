@@ -416,7 +416,7 @@ def main():
     }
     t_all = time.time()
     print(
-        f"\n=== TABLE S3 PRODUCTION RUN [ALL 7 CELLS, {REPS} reps, B={B_DRAWS}, true LO denom, FP64, L_t={L_TAYLOR}] ===",
+        f"\n=== TABLE S3 PRODUCTION RUN [ALL 7 CELLS, {REPS} reps, B={B_DRAWS}, cubic LO approximation, FP64, L_t={L_TAYLOR}] ===",
         flush=True,
     )
     for (n1, n2, t, d) in CELLS:
