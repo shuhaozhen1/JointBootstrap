@@ -33,6 +33,7 @@ JointBootstrap/
     ├── GPL96.annot.gz                      # Affymetrix HG-U133A probe-to-gene annotation
     ├── h.all.symbols.gmt                   # MSigDB 50 Hallmark gene sets (Liberzon et al., 2015; SHA-256: ee246354...)
     ├── run_gse25066_final.py               # Section 6 & S13.4: Table 4, Alg 1 coverage, L_t=3,4,5, drop-order-1 (FP64)
+    ├── diagnose_gse25066_supp.py           # Section 6 & S13.4: variance ratios, deletion-delta range, kappa_hat_q (CPU)
     └── results_gse25066_final.json         # Saved FP64 outputs for Section 6 & S13.4
 ```
 
@@ -53,6 +54,7 @@ All JSON outputs can be regenerated directly from standalone scripts:
 | Table S3 & diagnostics (Section S13.2, Prop. 4) | `python simulation/run_54_n50.py` | `simulation/results_54_n50.json` |
 | `L_g` / `L_t` precision sensitivity (Section S13.1) | `python simulation/run_accuracy_sensitivity.py` | `simulation/results_accuracy_sensitivity.json` |
 | Table 4 & S13.4 breast cancer diagnostics | `python real_data/run_gse25066_final.py` | `real_data/results_gse25066_final.json` |
+| Section 6 variance ratios, S13.4 deletion-delta & `kappa_hat_q` (CPU) | `python real_data/diagnose_gse25066_supp.py` | stdout summary |
 
 ## Data Provenance
 
