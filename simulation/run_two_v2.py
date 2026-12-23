@@ -17,7 +17,7 @@ Methods (all up to order 6; zero oracle info for competitors; Oracle only for ou
   - Oracle: Our A_6 on population-standardized coordinates (X_{ij}/sigma_j, Y_{kj}/sigma_j)
   - Quad:   Standalone population-standardized two-sample quadratic (same Rademacher multipliers)
   - Max:    Standalone population-standardized two-sample maximum (same Rademacher multipliers)
-  - He:     Feasible He et al. (2021) over {1..6, inf} with general-covariance unbiased variance D_hat_q
+  - He:     Feasible He et al. (2021) over {1..6, inf} with group-centered plug-in variance D_hat_q
             and Welch studentized Gumbel maximum
   - ZWS:    Feasible Zhang, Wang & Shao (2025) over {2, 4, 6} with group-centered general-covariance variance D_hat_q
   - WX:     Feasible Wang & Xu (2022) two-sample quadratic randomization test

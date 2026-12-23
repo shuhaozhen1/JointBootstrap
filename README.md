@@ -32,7 +32,7 @@ JointBootstrap/
     ├── GSE25066_series_matrix.txt.gz       # NCBI GEO GSE25066 (Hatzis et al., 2011, JAMA; MAS 5.0 log2)
     ├── GPL96.annot.gz                      # Affymetrix HG-U133A probe-to-gene annotation
     ├── h.all.symbols.gmt                   # MSigDB 50 Hallmark gene sets (Liberzon et al., 2015; SHA-256: ee246354...)
-    ├── run_gse25066_final.py               # Section 6 & S13.4: Table 4, Alg S1 coverage, L_t=3,4,5, drop-order-1 (FP64)
+    ├── run_gse25066_final.py               # Section 6 & S13.4: Table 4, Alg 1 coverage, L_t=3,4,5, drop-order-1 (FP64)
     └── results_gse25066_final.json         # Saved FP64 outputs for Section 6 & S13.4
 ```
 
@@ -40,7 +40,7 @@ JointBootstrap/
 
 - **Requirements**: Python 3.10+, NumPy, SciPy, Pandas, PyTorch (with CUDA), and an NVIDIA CUDA-capable GPU with NVRTC shared libraries.
 - **NVRTC path**: Set the environment variable `NVRTC_DIR` to the directory containing `nvrtc64_*.dll` (Windows) or `libnvrtc.so` (Linux) if it is not on the default library path (by default, scripts detect PyTorch's `lib` directory automatically).
-- **Precision and support**: `run_54_n50.py`, `run_fig3b_growing.py`, and `run_accuracy_sensitivity.py` run in full double precision (`FP64`), and in `run_gse25066_final.py` all Raw, LO, WX, and Vstats computations run in `FP64` (while the auxiliary `var6_two_gpu` variance helper for He and ZWS uses `FP32` per-pair recurrences with `FP64` cross-feature reductions). In `run_one_v2.py` and `run_two_v2.py`, our GPU loops use single-precision per-feature recurrences with 32-feature warp reductions in `FP32` followed by `FP64` cross-warp aggregation, WX runs in `FP64` with exact integer exceedance counts, and `run_accuracy_sensitivity.py` verifies `200/200` identical 5% decisions across all four models in `FP64` when raising `(L_g, T)` from `(24, 22)` to `(40, 38)` in one sample or raising `L_t` from 3 to 5 in two samples. The two-sample Taylor GPU kernel in `two_engine.py` assumes strictly positive full-sample contrast variances `V_j > 0` for every feature.
+- **Precision and support**: `run_54_n50.py`, `run_fig3b_growing.py`, and `run_accuracy_sensitivity.py` run in full double precision (`FP64`), and in `run_gse25066_final.py` all Raw, LO, WX, and Vstats computations run in `FP64` (while the auxiliary `var6_two_gpu` variance helper for He and ZWS uses `FP32` per-pair recurrences with `FP64` cross-feature reductions). In the default `run_one_v2.py` runs, local recurrences use `FP32` while warp and cross-warp reductions use `FP64`; in the default `run_two_v2.py` runs, `FP32` is retained through the 32-feature warp reduction with `FP64` cross-warp aggregation, and WX runs in `FP64` with exact integer exceedance counts. `run_accuracy_sensitivity.py` compares approximation settings in `FP64` (`200/200` identical 5% decisions across all four models when raising `(L_g, T)` from `(24, 22)` to `(40, 38)` in one sample or raising `L_t` from 3 to 5 in two samples). The two-sample Taylor GPU kernel in `two_engine.py` assumes strictly positive full-sample contrast variances `V_j > 0` for every feature.
 
 All JSON outputs can be regenerated directly from standalone scripts:
 
